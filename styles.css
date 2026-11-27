@@ -65,6 +65,7 @@
   .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: start; }
   .details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
   .prose p + p { margin-top: 1rem; }
+  .ai-copy { max-width: 55rem; }
   .expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -152,6 +153,7 @@
   .timeline > li::before { content: ""; position: absolute; top: .35rem; left: calc(-1.5rem - 5px); width: 9px; height: 9px; border-radius: 50%; background: var(--accent-secondary); }
   .timeline h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   .role { margin-top: .3rem; color: var(--text); }
+  .experience-context { margin-top: .25rem; font-size: .92rem; }
   .timeline ul { padding-left: 1.15rem; margin-bottom: 0; color: var(--muted); }
   .timeline ul li + li { margin-top: .45rem; }
   .project { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
@@ -185,6 +187,7 @@
   @keyframes project-scan { from { transform: translateY(-1.8rem); } to { transform: translateY(1.8rem); } }
   @keyframes project-stack { from { transform: translateY(.5rem); opacity: .35; } to { transform: none; opacity: 1; } }
   .project-details { margin: .9rem 0 0; display: grid; gap: .75rem; }
+  .project-summary { margin-top: .55rem; color: var(--text); font-weight: 500; }
   .project-details dt { color: var(--text); font-weight: 600; font-size: .9rem; }
   .project-details dd { margin: .15rem 0 0; color: var(--muted); }
   .project-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(1.15rem, 2.3vw, 1.65rem); }
