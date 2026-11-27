@@ -1,0 +1,54 @@
+<div class="viz-carousel viz-dotted-background" id="portrait-variants" aria-label="Portfolio hero portrait designs">
+  <section data-variant="Emerald Orbit" aria-label="Emerald Orbit">
+    <div class="portrait-demo orbit" aria-label="Hero portrait">
+      <div><p class="demo-name">Atul Pandey / Full Stack Software Engineer</p><h2>Building Intelligent Digital Experiences with <strong>Code, AI &amp; Automation.</strong></h2></div>
+      <figure><img alt="Atul Pandey"></figure>
+    </div>
+  </section>
+  <section data-variant="Editorial Frame" aria-label="Editorial Frame" hidden>
+    <div class="portrait-demo editorial" aria-label="Hero portrait">
+      <div><p class="demo-name">Atul Pandey / Full Stack Software Engineer</p><h2>Building Intelligent Digital Experiences with <strong>Code, AI &amp; Automation.</strong></h2></div>
+      <figure><img alt="Atul Pandey"></figure>
+    </div>
+  </section>
+  <section data-variant="Monochrome Fade" aria-label="Monochrome Fade" hidden>
+    <div class="portrait-demo monochrome" aria-label="Hero portrait">
+      <div><p class="demo-name">Atul Pandey / Full Stack Software Engineer</p><h2>Building Intelligent Digital Experiences with <strong>Code, AI &amp; Automation.</strong></h2></div>
+      <figure><img alt="Atul Pandey"></figure>
+    </div>
+  </section>
+</div>
+<style>
+#portrait-variants .portrait-demo{--frame:20px;display:grid;align-items:center;grid-template-columns:1.35fr 1fr;gap:clamp(1rem,5vw,3rem);padding:clamp(1.25rem,5vw,3rem);min-height:335px;background:radial-gradient(ellipse at 80% 40%,#254433,#101412 68%);color:#f1f6f3;font-family:system-ui,sans-serif}
+#portrait-variants .demo-name{color:#83efb5;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.7rem}
+#portrait-variants h2{font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.08;letter-spacing:-.05em;margin:0}
+#portrait-variants strong{color:#83efb5}
+#portrait-variants figure{position:relative;margin:0;justify-self:center;width:min(100%,220px)}
+#portrait-variants img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 32%;display:block;border-radius:var(--frame);transition:transform .4s}
+#portrait-variants .orbit{--frame:50%}
+#portrait-variants .orbit figure{padding:10px;border:1px solid #83efb573;border-radius:48%;box-shadow:0 0 0 5px #83efb51a}
+#portrait-variants .editorial figure::before{content:"";position:absolute;inset:-8px 9px 9px -8px;border:1px solid #83efb573;border-radius:var(--frame)}
+#portrait-variants .editorial img{position:relative;aspect-ratio:4/5}
+#portrait-variants .monochrome{--frame:5px}
+#portrait-variants .monochrome figure{border-left:3px solid #83efb5;padding-left:9px}
+#portrait-variants .monochrome img{filter:grayscale(1);mask-image:linear-gradient(#000 63%,transparent)}
+@media(hover:hover){#portrait-variants figure:hover img{transform:scale(1.035)}}
+@media(max-width:520px){#portrait-variants .portrait-demo{grid-template-columns:1fr;min-height:450px}#portrait-variants figure{width:min(100%,165px)}}
+@media(prefers-reduced-motion:reduce){#portrait-variants img{transition:none}}
+</style>
+<script>
+{
+  const root = document.getElementById('portrait-variants');
+  const photo = 'file/atul_foto_face_navy.jpg';
+  root.querySelectorAll('img').forEach(img => img.src = photo);
+  if (globalThis.Tweak) {
+    root.querySelectorAll('.portrait-demo').forEach(demo => {
+      const state = { crop: 32 };
+      const tweak = new Tweak({ container: demo, onChange: () => {
+        demo.querySelector('img').style.objectPosition = '50% ' + state.crop + '%';
+      } });
+      tweak.addSlider(state, 'crop', { label: 'Vertical crop', min: 0, max: 100, unit: '%' });
+    });
+  }
+}
+</script>

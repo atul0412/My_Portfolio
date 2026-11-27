@@ -1,34 +1,24 @@
-# My Portfolio
+# Atul Pandey | Engineering Portfolio
 
-Welcome to my portfolio! This repository showcases my projects, skills, and experience as a developer.
+A static portfolio covering full-stack engineering, AI integrations, cloud infrastructure, and marketing technology. It uses HTML, CSS, vanilla JavaScript, local SVG icons, and Google Fonts with system fallbacks.
 
-## Table of Contents
+## Preview locally
 
-- [About Me](#about-me)
-- [Projects](#projects)
-- [Skills](#skills)
-- [Contact](#contact)
+Open `index.html` in a browser. For an HTTP preview, run `python -m http.server 8000` from the repository root if you have Python installed, then open `http://localhost:8000`. There is no dependency installation or build step.
 
-## About Me
+## Deploy to GitHub Pages
 
-I am a passionate developer with experience in building web and software solutions. I enjoy learning new technologies and solving challenging problems.
+1. Commit and push the updated files to the branch you want to publish.
+2. In the GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**, choose that branch and **/(root)**, and save.
+4. Open the URL shown in Pages after the deployment completes. Verify the portrait, navigation, and contact links there.
 
-## Projects
+[GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-- **Project 1:** Brief description of your project.
-- **Project 2:** Brief description of your project.
-- **Project 3:** Brief description of your project.
+## Résumé and project links
 
-## Skills
-
-- Programming Languages: (e.g., Python, JavaScript, C#)
-- Frameworks: (e.g., React, Node.js, .NET)
-- Tools: (e.g., Git, Docker, VS Code)
+The existing résumé predates the current Ramxora role. Add a current, public-safe PDF to `file/` and update the two résumé call-to-action links in `index.html` to its relative path with the `download` attribute. Update the CTA labels and replace the email request block when the PDF is available. Add public repository or demo links where you have permission to share them.
 
 ## Contact
 
-Feel free to reach out via [atulpandey0412@example.com] or connect with me on https://www.linkedin.com/in/atul-pandey-6285b0244/.
-
----
-
-*Thank you for visiting my portfolio!*
+The validated form prepares a draft in the visitor's email app. To accept submissions directly on a static host, configure a hosted form service to deliver to your inbox, use its public form endpoint in the form action, and replace the mailto submit handler in `script.js` with the provider's documented submission flow. Enable spam protection and test delivery using the provider's test mode or a message from your own account. Keep private API credentials on the service side.
