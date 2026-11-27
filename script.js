@@ -81,15 +81,39 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 const form = document.querySelector('#contact-form');
 form.addEventListener('input', (event) => event.target.setCustomValidity?.(''));
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const name = form.elements.namedItem('name');
-  const email = form.elements.namedItem('email');
   const message = form.elements.namedItem('message');
   name.setCustomValidity(name.value.trim() ? '' : 'Enter your name.');
   message.setCustomValidity(message.value.trim() ? '' : 'Enter a message.');
   if (!form.reportValidity()) return;
-  const subject = encodeURIComponent('Portfolio inquiry from ' + name.value.trim());
-  const body = encodeURIComponent([name.value.trim(), email.value.trim(), '', message.value.trim()].join('\r\n'));
-  window.location.href = form.getAttribute('action') + '?subject=' + subject + '&body=' + body;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('#form-note');
+  const originalLabel = submitButton.textContent;
+  const payload = Object.fromEntries(new FormData(form).entries());
+  payload.subject = 'Portfolio inquiry from ' + name.value.trim();
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending...';
+  status.textContent = 'Sending your message...';
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success === false || result.body?.success === false) {
+      throw new Error(result.message || result.body?.message || 'The message could not be sent. Please try again.');
+    }
+    status.textContent = 'Thanks, your message has been sent.';
+    form.reset();
+  } catch (error) {
+    status.textContent = error.message || 'The message could not be sent. Please try again.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalLabel;
+  }
 });

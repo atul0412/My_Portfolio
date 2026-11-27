@@ -17,8 +17,8 @@ Open `index.html` in a browser. For an HTTP preview, run `python -m http.server 
 
 ## Résumé and project links
 
-The résumé file currently in `file/` predates the current Ramxora role, so the site asks visitors to request the current résumé by email instead of offering an outdated download. Add a current public-safe file before changing those links to downloads. Add public repository or demo links only when they are available and approved for sharing.
+The résumé links currently download `file/atul_Pandey__SoftwareDeveloper.docx`. Replace it with a current public-safe résumé when available, and update the download links in `index.html`. Add public repository or demo links only when they are available and approved for sharing.
 
 ## Contact
 
-The contact form validates the fields and prepares an email draft in the visitor’s email app. It does not submit to a server. To accept submissions directly on a static host, configure a hosted form service and replace the mailto handler with its documented public endpoint flow. Keep private API credentials on the service side.
+The contact form posts to Web3Forms and reports success or failure inline. Its public access key is embedded in the page, as required for a static client-side form. Check the Web3Forms dashboard if delivery fails.
